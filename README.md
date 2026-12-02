@@ -18,7 +18,7 @@ Private aliases and functions (`~/.alias.private`, `~/.functions.private`) and s
 
 ## Set up a new computer
 
-- [Day 1](docs/DAY1.md): OS, shell, GitHub, Docker, Nextflow
+- [Day 1](docs/DAY1.md): OS, shell, terminal, GitHub, Docker, Nextflow
 - [Other tools](docs/TOOLS.md): install when needed
 
 ## Credits

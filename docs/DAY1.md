@@ -8,12 +8,16 @@
 ## Base tools and zsh
 
 ```bash
-sudo apt install git build-essential zsh pipx
+sudo apt install git build-essential zsh pipx jq parallel
 chsh -s "$(which zsh)"
 git clone https://github.com/zsh-users/antigen.git ~/.local/share/antigen
 git clone https://github.com/liquidprompt/liquidprompt.git ~/.local/share/liquidprompt
 git clone https://nojhan.net/git/nojhan/lp-jolly.git ~/.local/share/lp-jolly
 ```
+
+## Terminal
+
+- [Warp](https://www.warp.dev/download): install the `.deb`, which adds Warp's apt repository for updates
 
 ## GitHub
 
@@ -44,4 +48,10 @@ sdk install java 21.0.11-amzn
 curl -s https://get.nextflow.io | bash && mv nextflow ~/.local/bin/
 curl -fsSL https://get.nf-test.com | bash && mv nf-test ~/.local/bin/
 pipx install nf-core prek
+```
+
+[mise](https://mise.jdx.dev/getting-started.html) pins tool versions (Nextflow, nf-test, actionlint):
+
+```bash
+curl https://mise.run | sh
 ```

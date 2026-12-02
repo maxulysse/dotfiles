@@ -23,12 +23,19 @@ Install when needed.
 
   The `rtk` crate on crates.io is another project.
 
+## GitHub
+
+- [contributor-graphs](https://github.com/ewels/contributor-graphs): `cargo install contributor-graphs`
+
 ## Editors and AI tools
 
 - [VS Code](https://code.visualstudio.com/docs/setup/linux)
 - [Claude Code](https://code.claude.com/docs/en/setup): `curl -fsSL https://claude.ai/install.sh | bash`
+- [Claude Desktop](https://claude.com/download)
 - [opencode](https://opencode.ai/): `curl -fsSL https://opencode.ai/install | bash`
-- `pipx install headroom-ai`
+- [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli): `curl -fsSL https://gh.io/copilot-install | bash`
+- [Mistral Vibe](https://github.com/mistralai/mistral-vibe): `uv tool install mistral-vibe`
+- [graphify](https://pypi.org/project/graphifyy/), for the `/graphify` Claude skill: `uv tool install graphifyy`
 
 ## Containers
 
@@ -37,16 +44,55 @@ sudo add-apt-repository ppa:apptainer/ppa
 sudo apt install apptainer
 ```
 
+[Wave CLI](https://github.com/seqeralabs/wave/releases?q=cli-v&expanded=true): download `wave-<version>-linux-x86_64` from the latest `cli-v*` release, then:
+
+```bash
+mv wave-*-linux-x86_64 ~/.local/bin/wave && chmod +x ~/.local/bin/wave
+```
+
 ## Pipeline extras
 
 - [nf-metro](https://github.com/seqeralabs/nf-metro): `pipx install nf-metro`
+- Maven, to build nf-test and nf-test plugins: `sudo apt install maven`
 
 ## Cloud
 
 - [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 
-## Desktop apps
+## Browser and remote access
+
+- [Google Chrome](https://www.google.com/chrome/): the `.deb` adds Google's apt repository
+- [Chrome Remote Desktop](https://remotedesktop.google.com/access): `sudo apt install chrome-remote-desktop`, from the same repository
+
+## Passwords
+
+- [1Password](https://support.1password.com/install-linux/): the `.deb` adds 1Password's apt repository
+
+## Communication
+
+- [Slack](https://slack.com/downloads/linux): the `.deb` adds Slack's apt repository
+- [Zoom](https://zoom.us/download?os=linux): `.deb`
+- [Discord](https://discord.com/download): `.deb`
+- [Beeper](https://www.beeper.com/download): AppImage, kept in `~/App`
+
+## Media and graphics
 
 ```bash
-sudo apt install inkscape calibre deluge
+sudo apt install inkscape vlc ffmpeg
 ```
+
+- [GIMP](https://www.gimp.org/downloads/): AppImage, kept in `~/App`
+- [ImageMagick](https://imagemagick.org/script/download.php#linux): `magick` binary, kept in `~/App`
+- [Spotify](https://www.spotify.com/download/linux/): add Spotify's apt repository as shown there
+
+## Documents and downloads
+
+- [Calibre](https://calibre-ebook.com/download_linux), official installer into `/opt/calibre`:
+
+  ```bash
+  sudo -v && wget -nv -O- https://download.calibre-ebook.com/linux-installer.sh | sudo sh /dev/stdin
+  ```
+
+- [Deluge](https://deluge-torrent.org/): `sudo apt install deluge`
+- [Quarto](https://quarto.org/docs/get-started/): `.deb`
+- [PDFsam Visual](https://pdfsam.org/download-pdfsam-visual/): `.deb`
