@@ -38,6 +38,12 @@ sudo add-apt-repository ppa:apptainer/ppa
 sudo apt install apptainer
 ```
 
+[skopeo](https://github.com/containers/skopeo), for `docker_copy`:
+
+```bash
+sudo apt install skopeo
+```
+
 [Wave CLI](https://github.com/seqeralabs/wave/releases?q=cli-v&expanded=true): download `wave-<version>-linux-x86_64` from the latest `cli-v*` release, then:
 
 ```bash
