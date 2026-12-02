@@ -12,20 +12,13 @@ Install when needed.
 
 - [nvm](https://github.com/nvm-sh/nvm#installing-and-updating), then `nvm install --lts`
 
-## Rust and rtk
+## Rust
 
 - [rustup](https://rustup.rs/)
-- [rtk](https://www.rtk-ai.app/docs/getting-started/installation/), then `rtk init -g` to hook it into Claude Code
-
-  ```bash
-  cargo install --git https://github.com/rtk-ai/rtk
-  ```
-
-  The `rtk` crate on crates.io is another project.
 
 ## GitHub
 
-- [contributor-graphs](https://github.com/ewels/contributor-graphs): `cargo install contributor-graphs`
+- [contributor-graphs](https://github.com/ewels/contributor-graphs) (needs Rust): `cargo install contributor-graphs`
 
 ## Editors and AI tools
 
@@ -36,6 +29,7 @@ Install when needed.
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli): `curl -fsSL https://gh.io/copilot-install | bash`
 - [Mistral Vibe](https://github.com/mistralai/mistral-vibe): `uv tool install mistral-vibe`
 - [graphify](https://pypi.org/project/graphifyy/), for the `/graphify` Claude skill: `uv tool install graphifyy`
+- [rtk](https://www.rtk-ai.app/docs/getting-started/installation/): `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh`, then `rtk init -g` to hook it into Claude Code
 
 ## Containers
 
@@ -62,7 +56,7 @@ mv wave-*-linux-x86_64 ~/.local/bin/wave && chmod +x ~/.local/bin/wave
 ## Browser and remote access
 
 - [Google Chrome](https://www.google.com/chrome/): the `.deb` adds Google's apt repository
-- [Chrome Remote Desktop](https://remotedesktop.google.com/access): `sudo apt install chrome-remote-desktop`, from the same repository
+- [Chrome Remote Desktop](https://remotedesktop.google.com/access): `sudo apt install chrome-remote-desktop` (Google's repository)
 
 ## Passwords
 

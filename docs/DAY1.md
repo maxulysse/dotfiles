@@ -17,7 +17,7 @@ git clone https://nojhan.net/git/nojhan/lp-jolly.git ~/.local/share/lp-jolly
 
 ## Terminal
 
-- [Warp](https://www.warp.dev/download): install the `.deb`, which adds Warp's apt repository for updates
+- [Warp](https://www.warp.dev/download): the `.deb` adds Warp's apt repository
 
 ## GitHub
 
@@ -43,7 +43,9 @@ See the [README](../README.md#install-the-dotfiles).
 ## Java, Nextflow, nf-test, nf-core
 
 ```bash
+mkdir -p ~/.local/bin
 curl -s https://get.sdkman.io | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
 sdk install java 21.0.11-amzn
 curl -s https://get.nextflow.io | bash && mv nextflow ~/.local/bin/
 curl -fsSL https://get.nf-test.com | bash && mv nf-test ~/.local/bin/
