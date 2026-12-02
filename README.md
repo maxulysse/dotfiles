@@ -89,3 +89,10 @@ pipx install nf-core prek
 ```bash
 sudo apt install inkscape calibre deluge
 ```
+
+## Credits
+
+- [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh)
+- [antigen](https://github.com/zsh-users/antigen)
+- [liquidprompt](https://github.com/liquidprompt/liquidprompt)
+- [lp-jolly](https://nojhan.net/git/nojhan/lp-jolly)
