@@ -73,7 +73,8 @@ dotfiles_update() {
         if [ -d "$r" ]; then
             git -C "$r" pull || continue
         else
-            git clone "git@github.com:maxulysse/$n.git" "$r" || continue
+            # Clone from the owner of the dotfiles repo
+            git clone "$(git -C "$ws/dotfiles" remote get-url origin | sed 's#/[^/]*$##')/$n.git" "$r" || continue
         fi
         dotfiles_install "$r"
     done
