@@ -8,11 +8,12 @@ Shell configuration and guide to set up a new computer (Linux Mint).
 
 ```bash
 [ -d ~/workspace/dotfiles ] || git clone git@github.com:maxulysse/dotfiles.git ~/workspace/dotfiles
-~/workspace/dotfiles/install.sh
+source ~/workspace/dotfiles/.functions && dotfiles_install ~/workspace/dotfiles
 ```
 
-`install.sh` symlinks `.alias`, `.bashrc`, `.exports`, `.functions` and `.zshrc` into `~`.
+`dotfiles_install [dir]` symlinks the dotfiles of a `dotfiles*` repo, by default the current one, into `~`.
 A file already in `~` is kept as `<file>.bak`.
+`dotfiles_update [name...]` clones or pulls `dotfiles*` repos in `~/workspace` (default: all cloned ones), then links their dotfiles.
 
 Private aliases and functions (`~/.alias.private`, `~/.functions.private`) and secrets (`~/.secrets`) are not in this repo; they are sourced when present.
 

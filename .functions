@@ -42,4 +42,41 @@ nf_test_snap() { nf-test test --profile=+docker --verbose --update-snapshot --cl
 # Run the pipeline test profile with docker
 nf_run() { nextflow run . -profile test,docker --outdir results "$@"; }
 
-[ -f ~/.functions.private ] && source ~/.functions.private
+# Link the dotfiles of a dotfiles* repo into ~
+# Default to the current repo; a real file already there is kept as <file>.bak
+dotfiles_install() {
+    local r src f
+    r=$(git -C "${1:-.}" rev-parse --show-toplevel) || return
+    case ${r##*/} in
+        dotfiles*) ;;
+        *) echo "not a dotfiles repo: $r" >&2; return 1 ;;
+    esac
+    for src in "$r"/.[!.]*; do
+        f=${src##*/}
+        case $f in .git | .gitignore) continue ;; esac
+        [ -e ~/"$f" ] && [ ! -L ~/"$f" ] && mv ~/"$f" ~/"$f.bak"
+        ln -sfn "$src" ~/"$f"
+    done
+}
+
+# Clone or pull dotfiles* repos (default: all in the workspace), then link their dotfiles into ~
+dotfiles_update() {
+    local ws=${WORKSPACE:-$HOME/workspace} n r
+    [ $# -gt 0 ] || set -- "$ws"/dotfiles*
+    for n in "$@"; do
+        n=${n##*/}
+        case $n in
+            dotfiles*) ;;
+            *) echo "not a dotfiles repo: $n" >&2; continue ;;
+        esac
+        r=$ws/$n
+        if [ -d "$r" ]; then
+            git -C "$r" pull || continue
+        else
+            git clone "git@github.com:maxulysse/$n.git" "$r" || continue
+        fi
+        dotfiles_install "$r"
+    done
+}
+
+if [ -f ~/.functions.private ]; then source ~/.functions.private; fi
