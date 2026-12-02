@@ -7,7 +7,7 @@ Shell configuration and guide to set up a new computer (Linux Mint).
 ## Install the dotfiles
 
 ```bash
-git clone git@github.com:maxulysse/dotfiles.git ~/workspace/dotfiles
+[ -d ~/workspace/dotfiles ] || git clone git@github.com:maxulysse/dotfiles.git ~/workspace/dotfiles
 ~/workspace/dotfiles/install.sh
 ```
 
