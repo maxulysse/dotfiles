@@ -3,9 +3,8 @@ export GIT_DISCOVERY_ACROSS_FILESYSTEM=1
 
 # PATHS
 export WORKSPACE=${HOME}/workspace
-export CONDA_PATH=${HOME}/miniconda3/bin
 export ANDROID_HOME=${HOME}/Android/Sdk
-export PATH=${HOME}/.local/bin:${HOME}/.pixi/bin:${HOME}/.opencode/bin:${CONDA_PATH}:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/cmdline-tools/latest/bin:${PATH}
+export PATH=${HOME}/.local/bin:${HOME}/.pixi/bin:${HOME}/.opencode/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/cmdline-tools/latest/bin:${PATH}
 
 # NEXTFLOW
 export NXF_HOME=${HOME}/.nextflow
