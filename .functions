@@ -1,5 +1,4 @@
-# Copy an image from a registry/org to another registry/org with skopeo
-# Copies all architectures and keeps digests, no local pull needed
+# Copy an image to another registry/org with skopeo (all architectures, same digest)
 # Default to copying to quay.io/nf-core
 docker_copy() {
     local src=$1 target=${2:-quay.io/nf-core}
