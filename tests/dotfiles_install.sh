@@ -7,12 +7,13 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export HOME=$tmp/home
 repo=$tmp/dotfiles-test
-mkdir -p "$HOME/.zshrc.bak" "$repo/.claude"
+mkdir -p "$HOME/.zshrc.bak" "$repo/.claude" "$repo/.github"
 
 git init -q "$repo"
 echo alias > "$repo/.alias"
 echo zshrc > "$repo/.zshrc"
-git -C "$repo" add .alias .zshrc
+echo ci > "$repo/.github/ci.yml"
+git -C "$repo" add .alias .zshrc .github
 echo untracked > "$repo/.claude/settings.local.json"
 echo old > "$HOME/.alias"
 echo old > "$HOME/.zshrc"
@@ -26,4 +27,5 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 [ "$(cat "$HOME/.alias.bak")" = old ] || fail ".alias not backed up"
 [ "$(cat "$HOME/.zshrc.bak")" = old ] && [ -d "$HOME/.zshrc.bak.~1~" ] || fail "existing .zshrc.bak not kept as .zshrc.bak.~1~"
 [ -d "$HOME/.claude" ] && [ ! -L "$HOME/.claude" ] || fail "untracked .claude linked"
+[ ! -e "$HOME/.github" ] || fail "repo config .github linked"
 echo "ok"

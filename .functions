@@ -34,7 +34,7 @@ nf_test_snap() { nf-test test --profile=+docker --verbose --update-snapshot --cl
 # Run the pipeline test profile with docker
 nf_run() { nextflow run . -profile test,docker --outdir results "$@"; }
 
-# Link the tracked dotfiles of a dotfiles* repo into ~
+# Link the tracked dotfiles of a dotfiles* repo into ~, except repo config
 # Default to the current repo; a real file already there is kept as <file>.bak, older backups as <file>.bak.~N~
 dotfiles_install() {
     local r f
@@ -44,7 +44,7 @@ dotfiles_install() {
         *) echo "not a dotfiles repo: $r" >&2; return 1 ;;
     esac
     for f in $(git -C "$r" ls-files | cut -d/ -f1 | grep '^\.' | sort -u); do
-        [ "$f" = .gitignore ] && continue
+        case $f in .git* | .pre-commit-config.yaml | .prettier*) continue ;; esac
         [ -e ~/"$f" ] && [ ! -L ~/"$f" ] && mv -T --backup=numbered ~/"$f" ~/"$f.bak"
         ln -sfn "$r/$f" ~/"$f"
     done

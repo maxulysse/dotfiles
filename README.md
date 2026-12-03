@@ -11,7 +11,7 @@ Shell configuration and guide to set up a new computer (Linux Mint).
 source ~/workspace/dotfiles/.functions && dotfiles_install ~/workspace/dotfiles
 ```
 
-`dotfiles_install [dir]` symlinks the tracked dotfiles of a `dotfiles*` repo, by default the current one, into `~`.
+`dotfiles_install [dir]` symlinks the tracked dotfiles of a `dotfiles*` repo, by default the current one, into `~`, except repo config (`.git*`, `.pre-commit-config.yaml`, `.prettier*`).
 A file already in `~` is kept as `<file>.bak`, an older backup as `<file>.bak.~1~`.
 Test it with `bash tests/dotfiles_install.sh`.
 `dotfiles_update [name...]` clones or pulls `dotfiles*` repos in `~/workspace` (default: all cloned ones), then links their dotfiles.
