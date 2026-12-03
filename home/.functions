@@ -34,18 +34,20 @@ nf_test_snap() { nf-test test --profile=+docker --verbose --update-snapshot --cl
 # Run the pipeline test profile with docker
 nf_run() { nextflow run . -profile test,docker --outdir results "$@"; }
 
-# Link the tracked files in home/ of a dotfiles* repo into ~
+# Link each tracked file in home/ of a dotfiles* repo into ~, creating folders as needed
 # Default to the current repo; a real file already there is kept as <file>.bak, older backups as <file>.bak.~N~
 dotfiles_install() {
-    local r f
+    local r p f
     r=$(git -C "${1:-.}" rev-parse --show-toplevel) || return
     case ${r##*/} in
         dotfiles*) ;;
         *) echo "not a dotfiles repo: $r" >&2; return 1 ;;
     esac
-    for f in $(git -C "$r" ls-files home | cut -d/ -f2 | sort -u); do
+    for p in $(git -C "$r" ls-files home); do
+        f=${p#home/}
+        mkdir -p ~/"$(dirname "$f")"
         [ -e ~/"$f" ] && [ ! -L ~/"$f" ] && mv -T --backup=numbered ~/"$f" ~/"$f.bak"
-        ln -sfn "$r/home/$f" ~/"$f"
+        ln -sfn "$r/$p" ~/"$f"
     done
 }
 
