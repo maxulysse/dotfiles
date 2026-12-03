@@ -1,21 +1,13 @@
-# Pull an image from a registry/org and push to another registry/org
-# Default to pushing to quay.io/nf-core
-docker_pull_tag_push() {
+# Copy an image to another registry/org with skopeo (all architectures, same digest)
+# Default to copying to quay.io/nf-core
+docker_copy() {
     local src=$1 target=${2:-quay.io/nf-core}
     local dst="${target}/${src##*/}"
 
-    echo "Will pull: $src"
-    echo "Will push to: $dst"
+    echo "Will copy: $src"
+    echo "To: $dst"
 
-    if docker manifest inspect "$src" > /dev/null 2>&1; then
-        docker pull "$src" && docker tag "$src" "$dst" && docker push "$dst"
-    else
-        echo "no such image: $src"
-        return 1
-    fi
-
-    echo "Removing local images"
-    docker rmi "$src" "$dst"
+    skopeo copy --all --preserve-digests "docker://$src" "docker://$dst"
 }
 
 # Sync a specific branch
