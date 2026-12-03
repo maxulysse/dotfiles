@@ -19,12 +19,11 @@ echo old > "$HOME/.zshrc"
 mkdir "$HOME/.claude"
 
 source "$fns"
-dotfiles_install "$repo" 2> "$tmp/err"
+dotfiles_install "$repo"
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 [ "$(readlink "$HOME/.alias")" = "$repo/.alias" ] || fail ".alias not linked"
 [ "$(cat "$HOME/.alias.bak")" = old ] || fail ".alias not backed up"
-[ ! -L "$HOME/.zshrc" ] && [ "$(cat "$HOME/.zshrc")" = old ] || fail ".zshrc replaced although .zshrc.bak exists"
-grep -q "skipping .zshrc" "$tmp/err" || fail "no warning for .zshrc"
+[ "$(cat "$HOME/.zshrc.bak")" = old ] && [ -d "$HOME/.zshrc.bak.~1~" ] || fail "existing .zshrc.bak not kept as .zshrc.bak.~1~"
 [ -d "$HOME/.claude" ] && [ ! -L "$HOME/.claude" ] || fail "untracked .claude linked"
 echo "ok"

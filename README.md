@@ -12,7 +12,7 @@ source ~/workspace/dotfiles/.functions && dotfiles_install ~/workspace/dotfiles
 ```
 
 `dotfiles_install [dir]` symlinks the tracked dotfiles of a `dotfiles*` repo, by default the current one, into `~`.
-A file already in `~` is kept as `<file>.bak`; if that backup exists too, the file is skipped.
+A file already in `~` is kept as `<file>.bak`, an older backup as `<file>.bak.~1~`.
 Test it with `bash tests/dotfiles_install.sh`.
 `dotfiles_update [name...]` clones or pulls `dotfiles*` repos in `~/workspace` (default: all cloned ones), then links their dotfiles.
 
