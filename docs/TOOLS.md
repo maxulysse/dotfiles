@@ -44,6 +44,14 @@ sudo apt install apptainer
 sudo apt install skopeo
 ```
 
+skopeo (1.13) ignores Docker's `credsStore`. To reuse a `docker login` kept in the keyring, name the helper per registry in `~/.docker/config.json`:
+
+```json
+"credHelpers": {
+  "quay.io": "secretservice"
+}
+```
+
 [Wave CLI](https://github.com/seqeralabs/wave/releases?q=cli-v&expanded=true): download `wave-<version>-linux-x86_64` from the latest `cli-v*` release, then:
 
 ```bash

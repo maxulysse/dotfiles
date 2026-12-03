@@ -13,9 +13,9 @@ docker_copy() {
 # Sync a specific branch
 # Default to dev
 gh_sync() {
-    local branch=${1:-dev} repo
-    repo=$(git remote get-url origin | sed -E 's#\.git$##; s#.*[:/]([^/]+/[^/]+)$#\1#') || return
-    gh repo sync "$repo" --branch "$branch"
+    local branch=${1:-dev} url
+    url=$(git remote get-url origin) || return
+    gh repo sync "$(sed -E 's#\.git$##; s#.*[:/]([^/]+/[^/]+)$#\1#' <<< "$url")" --branch "$branch"
 }
 
 # Update Nextflow to specified version
@@ -34,20 +34,19 @@ nf_test_snap() { nf-test test --profile=+docker --verbose --update-snapshot --cl
 # Run the pipeline test profile with docker
 nf_run() { nextflow run . -profile test,docker --outdir results "$@"; }
 
-# Link the dotfiles of a dotfiles* repo into ~
-# Default to the current repo; a real file already there is kept as <file>.bak
+# Link the tracked dotfiles of a dotfiles* repo into ~
+# Default to the current repo; a real file already there is kept as <file>.bak, older backups as <file>.bak.~N~
 dotfiles_install() {
-    local r src f
+    local r f
     r=$(git -C "${1:-.}" rev-parse --show-toplevel) || return
     case ${r##*/} in
         dotfiles*) ;;
         *) echo "not a dotfiles repo: $r" >&2; return 1 ;;
     esac
-    for src in "$r"/.[!.]*; do
-        f=${src##*/}
-        case $f in .git | .gitignore) continue ;; esac
-        [ -e ~/"$f" ] && [ ! -L ~/"$f" ] && mv ~/"$f" ~/"$f.bak"
-        ln -sfn "$src" ~/"$f"
+    for f in $(git -C "$r" ls-files | cut -d/ -f1 | grep '^\.' | sort -u); do
+        [ "$f" = .gitignore ] && continue
+        [ -e ~/"$f" ] && [ ! -L ~/"$f" ] && mv -T --backup=numbered ~/"$f" ~/"$f.bak"
+        ln -sfn "$r/$f" ~/"$f"
     done
 }
 

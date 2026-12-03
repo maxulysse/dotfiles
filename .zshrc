@@ -1,4 +1,5 @@
 # PATHS AND TOOLS
+typeset -U PATH path
 source ~/.exports
 export ZSH=${HOME}/.oh-my-zsh
 
