@@ -49,7 +49,7 @@ source "$HOME/.sdkman/bin/sdkman-init.sh"
 sdk install java 21.0.11-amzn
 curl -s https://get.nextflow.io | bash && mv nextflow ~/.local/bin/
 curl -fsSL https://get.nf-test.com | bash && mv nf-test ~/.local/bin/
-pipx install nf-core prek
+pipx install nf-core prek pdiff
 ```
 
 [mise](https://mise.jdx.dev/getting-started.html) pins tool versions (Nextflow, nf-test, actionlint):
