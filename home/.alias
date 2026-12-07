@@ -1,3 +1,5 @@
+alias claude-perso="claude"
+alias claude-pro='CLAUDE_CONFIG_DIR=$HOME/.claude-pro claude'
 alias docker_clean="docker_rm -f && docker_rmi -f"
 alias docker_rm="docker container prune"
 alias docker_rmi="docker image prune -a"
@@ -6,7 +8,5 @@ alias nf_clean="rm -rf results/ work/ && find . -maxdepth 1 -name '.nextflow*' -
 alias nf_core_clean="rm -rf ~/.config/nfcore/ && find ~/.nextflow/nf-core -name 'wf-config-cache-*.json' -delete"
 alias nf_core_update="nf-core modules update -fay ; nf-core subworkflows update -fay"
 alias prek_all="prek run --all-files"
-alias claude-perso="claude"
-alias claude-pro='CLAUDE_CONFIG_DIR=$HOME/.claude-pro claude'
 
 [ -f ~/.alias.private ] && source ~/.alias.private
