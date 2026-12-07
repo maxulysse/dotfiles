@@ -10,30 +10,6 @@ docker_copy() {
     skopeo copy --all --preserve-digests "docker://$src" "docker://$dst"
 }
 
-# Sync a specific branch
-# Default to dev
-gh_sync() {
-    local branch=${1:-dev} url
-    url=$(git remote get-url origin) || return
-    gh repo sync "$(sed -E 's#\.git$##; s#.*[:/]([^/]+/[^/]+)$#\1#' <<< "$url")" --branch "$branch"
-}
-
-# Update Nextflow to specified version
-# Default to latest stable
-nf_update() {
-    if [ -n "$1" ]; then export NXF_VER=$1; else unset NXF_VER; fi
-    nextflow self-update
-}
-
-# Run nf-test with docker and verbose output
-nf_test() { nf-test test --profile=+docker --verbose "$@"; }
-
-# Run nf-test and regenerate snapshots
-nf_test_snap() { nf-test test --profile=+docker --verbose --update-snapshot --clean-snapshot "$@"; }
-
-# Run the pipeline test profile with docker
-nf_run() { nextflow run . -profile test,docker --outdir results "$@"; }
-
 # Link each tracked file in home/ of a dotfiles* repo into ~, creating folders as needed
 # Default to the current repo; a real file already there is kept as <file>.bak, older backups as <file>.bak.~N~
 dotfiles_install() {
@@ -70,6 +46,43 @@ dotfiles_update() {
         fi
         dotfiles_install "$r"
     done
+}
+
+# Sync a specific branch
+# Default to dev
+gh_sync() {
+    local branch=${1:-dev} url
+    url=$(git remote get-url origin) || return
+    gh repo sync "$(sed -E 's#\.git$##; s#.*[:/]([^/]+/[^/]+)$#\1#' <<< "$url")" --branch "$branch"
+}
+
+# Move a Herdr terminal (e.g. t1) to a new tab in another space; both ids from `herdr-app ls`
+herdr_mv() {
+    local i
+    herdr-app do terminal.park --terminal "$1" >/dev/null || return
+    # Park is asynchronous: a keep before it finishes puts the terminal back in its old pane
+    for i in $(seq 50); do
+        herdr-app ls | grep -q "\"terminal\": \"$1\"" || break
+        sleep 0.2
+    done
+    herdr-app do space.select --id "$2" >/dev/null || return
+    herdr-app do terminal.keep --terminal "$1" --place tab
+}
+
+# Run the pipeline test profile with docker
+nf_run() { nextflow run . -profile test,docker --outdir results "$@"; }
+
+# Run nf-test with docker and verbose output
+nf_test() { nf-test test --profile=+docker --verbose "$@"; }
+
+# Run nf-test and regenerate snapshots
+nf_test_snap() { nf-test test --profile=+docker --verbose --update-snapshot --clean-snapshot "$@"; }
+
+# Update Nextflow to specified version
+# Default to latest stable
+nf_update() {
+    if [ -n "$1" ]; then export NXF_VER=$1; else unset NXF_VER; fi
+    nextflow self-update
 }
 
 if [ -f ~/.functions.private ]; then source ~/.functions.private; fi
