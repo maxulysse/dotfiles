@@ -56,11 +56,11 @@ gh_sync() {
     gh repo sync "$(sed -E 's#\.git$##; s#.*[:/]([^/]+/[^/]+)$#\1#' <<< "$url")" --branch "$branch"
 }
 
-# Move a herdr terminal (t1, t3, …) to a new tab in another space (id from `herdr-app ls`)
+# Move a Herdr terminal (e.g. t1) to a new tab in another space; both ids from `herdr-app ls`
 herdr_mv() {
     local i
     herdr-app do terminal.park --terminal "$1" >/dev/null || return
-    # Parking is asynchronous: keep before it lands puts the terminal back in its old pane
+    # Park is asynchronous: a keep before it finishes puts the terminal back in its old pane
     for i in $(seq 50); do
         herdr-app ls | grep -q "\"terminal\": \"$1\"" || break
         sleep 0.2
