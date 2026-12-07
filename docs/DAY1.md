@@ -17,7 +17,7 @@ git clone https://nojhan.net/git/nojhan/lp-jolly.git ~/.local/share/lp-jolly
 
 ## Terminal
 
-- [Herdr](https://herdr.dev/docs/install/): `curl -fsSL https://herdr.dev/install.sh | sh` installs it to `~/.local/bin`; update with `herdr update`
+- [Herdr](https://herdr.dev/docs/install/): `curl -fsSL https://herdr.dev/install.sh | sh`
 
 ## GitHub
 
