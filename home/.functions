@@ -72,4 +72,17 @@ dotfiles_update() {
     done
 }
 
+# Move a herdr terminal (t1, t3, …) to a new tab in another space (id from `herdr-app ls`)
+herdr_mv() {
+    local i
+    herdr-app do terminal.park --terminal "$1" >/dev/null || return
+    # Parking is asynchronous: keep before it lands puts the terminal back in its old pane
+    for i in $(seq 50); do
+        herdr-app ls | grep -q "\"terminal\": \"$1\"" || break
+        sleep 0.2
+    done
+    herdr-app do space.select --id "$2" >/dev/null || return
+    herdr-app do terminal.keep --terminal "$1" --place tab
+}
+
 if [ -f ~/.functions.private ]; then source ~/.functions.private; fi
