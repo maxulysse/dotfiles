@@ -24,6 +24,7 @@ Install when needed.
 
 - [VS Code](https://code.visualstudio.com/docs/setup/linux)
 - [Claude Code](https://code.claude.com/docs/en/setup): `curl -fsSL https://claude.ai/install.sh | bash`
+- [skills](https://github.com/maxulysse/skills), my Claude Code skills: clone to `~/workspace/skills` and link them as its README shows
 - [Claude Desktop](https://claude.com/download)
 - [opencode](https://opencode.ai/): `curl -fsSL https://opencode.ai/install | bash`
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli): `curl -fsSL https://gh.io/copilot-install | bash`
