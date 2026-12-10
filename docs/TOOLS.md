@@ -72,6 +72,8 @@ mv wave-*-linux-x86_64 ~/.local/bin/wave && chmod +x ~/.local/bin/wave
 
 - [Google Chrome](https://www.google.com/chrome/): the `.deb` adds Google's apt repository
 - [Chrome Remote Desktop](https://remotedesktop.google.com/access): `sudo apt install chrome-remote-desktop` (Google's repository)
+- SSH server, for the Herdr Android app: `sudo apt install openssh-server && sudo systemctl enable --now ssh`
+- [Tailscale](https://tailscale.com/download/linux), to reach this computer from anywhere: `curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up`
 
 ## Passwords
 
