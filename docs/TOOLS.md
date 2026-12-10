@@ -63,6 +63,11 @@ mv wave-*-linux-x86_64 ~/.local/bin/wave && chmod +x ~/.local/bin/wave
 
 - [nf-metro](https://github.com/seqeralabs/nf-metro): `pipx install nf-metro`
 - Maven, to build nf-test and nf-test plugins: `sudo apt install maven`
+- [Seqera Platform CLI](https://github.com/seqeralabs/tower-cli) (`tw`, reads `TOWER_ACCESS_TOKEN` from `~/.secrets`):
+
+  ```bash
+  curl -fsSL -o ~/.local/bin/tw https://github.com/seqeralabs/tower-cli/releases/latest/download/tw-linux-x86_64 && chmod +x ~/.local/bin/tw
+  ```
 
 ## Cloud
 
