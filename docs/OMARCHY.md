@@ -11,6 +11,8 @@ omarchy pkg add parallel prek skopeo apptainer pixi vlc deluge-gtk maven inkscap
 omarchy pkg aur add rtk quarto-cli-bin pdfsam-bin docker-credential-secretservice-bin
 ```
 
+`home/.config/pacman/makepkg.conf` stops AUR builds from making `-debug` packages.
+
 ## Omarchy installers
 
 ```bash
