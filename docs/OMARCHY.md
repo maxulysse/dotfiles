@@ -8,7 +8,7 @@ Already on Omarchy: git, base-devel, zsh, pipx, jq, gh, Docker, mise, uv, cargo,
 
 ```bash
 omarchy pkg add parallel prek skopeo apptainer pixi vlc deluge-gtk maven inkscape gimp calibre
-omarchy pkg aur add rtk quarto-cli-bin pdfsam docker-credential-secretservice-bin
+omarchy pkg aur add rtk quarto-cli-bin pdfsam-bin docker-credential-secretservice-bin
 ```
 
 ## Omarchy installers
