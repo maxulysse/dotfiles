@@ -4,7 +4,7 @@ export GIT_DISCOVERY_ACROSS_FILESYSTEM=1
 # PATHS
 export WORKSPACE=${HOME}/workspace
 export ANDROID_HOME=${HOME}/Android/Sdk
-export PATH=${HOME}/.local/bin:${HOME}/.pixi/bin:${HOME}/.opencode/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/cmdline-tools/latest/bin:${PATH}
+export PATH=${HOME}/.local/bin:${HOME}/.cargo/bin:${HOME}/.pixi/bin:${HOME}/.opencode/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/cmdline-tools/latest/bin:${PATH}
 
 # NEXTFLOW
 export NXF_HOME=${HOME}/.nextflow
@@ -18,7 +18,10 @@ export NFT_WORKDIR=${HOME}/.cache/nf-test
 
 # TOOLS
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-[ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ] && . "$HOME/miniconda3/etc/profile.d/conda.sh"
+for d in "$HOME/miniforge3" "$HOME/miniconda3"; do
+    [ -f "$d/etc/profile.d/conda.sh" ] && . "$d/etc/profile.d/conda.sh" && break
+done
+unset d
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"

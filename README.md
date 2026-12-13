@@ -2,7 +2,7 @@
 
 # dotfiles
 
-Shell configuration and guide to set up a new computer (Linux Mint).
+Shell configuration and guide to set up a new computer (Linux Mint, or [Omarchy](docs/OMARCHY.md)).
 
 ## Install the dotfiles
 
@@ -22,6 +22,7 @@ Private aliases and functions (`~/.alias.private`, `~/.functions.private`) and s
 
 - [Day 1](docs/DAY1.md): OS, shell, terminal, GitHub, Docker, Nextflow
 - [Other tools](docs/TOOLS.md): install when needed
+- [Omarchy](docs/OMARCHY.md): Arch equivalents of both
 
 ## Credits
 
