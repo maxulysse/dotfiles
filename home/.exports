@@ -4,11 +4,9 @@ export GIT_DISCOVERY_ACROSS_FILESYSTEM=1
 # PATHS
 export WORKSPACE=${HOME}/workspace
 export ANDROID_HOME=${HOME}/Android/Sdk
-# Skip in nested bash shells; test our last entry, as ~/.profile already adds ~/.local/bin
-case ":$PATH:" in
-    *":${ANDROID_HOME}/cmdline-tools/latest/bin:"*) ;;
-    *) export PATH=${HOME}/.local/bin:${HOME}/.cargo/bin:${HOME}/.pixi/bin:${HOME}/.opencode/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/cmdline-tools/latest/bin:${PATH} ;;
-esac
+export PATH=${HOME}/.local/bin:${HOME}/.cargo/bin:${HOME}/.pixi/bin:${HOME}/.opencode/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/cmdline-tools/latest/bin:${PATH}
+# bash has no typeset -U: keep the first copy of each entry
+PATH=$(printf %s "$PATH" | awk -v RS=: '!a[$0]++' | paste -sd:)
 
 # NEXTFLOW
 export NXF_HOME=${HOME}/.nextflow
