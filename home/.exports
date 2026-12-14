@@ -5,6 +5,8 @@ export GIT_DISCOVERY_ACROSS_FILESYSTEM=1
 export WORKSPACE=${HOME}/workspace
 export ANDROID_HOME=${HOME}/Android/Sdk
 export PATH=${HOME}/.local/bin:${HOME}/.cargo/bin:${HOME}/.pixi/bin:${HOME}/.opencode/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/cmdline-tools/latest/bin:${PATH}
+# bash has no typeset -U: keep the first copy of each entry
+PATH=$(printf %s "$PATH" | awk -v RS=: '!a[$0]++' | paste -sd:)
 
 # NEXTFLOW
 export NXF_HOME=${HOME}/.nextflow
