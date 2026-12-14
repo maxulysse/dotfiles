@@ -1,6 +1,8 @@
 # PATHS AND TOOLS
 typeset -U PATH path
 source ~/.exports
+# Omarchy: node and java come from mise
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 export ZSH=${HOME}/.oh-my-zsh
 
 # Antigen
