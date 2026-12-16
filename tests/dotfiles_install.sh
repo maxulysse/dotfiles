@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check dotfiles_install in a throwaway HOME: bash tests/dotfiles_install.sh
+# Check dotfiles_install and skills_update in a throwaway HOME: bash tests/dotfiles_install.sh
 set -eu
 
 fns=$(cd "$(dirname "$0")/.." && pwd)/home/.functions
@@ -32,4 +32,24 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 [ ! -e "$HOME/.github" ] || fail ".github outside home/ linked"
 [ ! -L "$HOME/.config" ] && [ "$(cat "$HOME/.config/other.conf")" = mine ] || fail "~/.config replaced"
 [ "$(readlink "$HOME/.config/app/app.conf")" = "$repo/home/.config/app/app.conf" ] || fail "nested file not linked"
+
+export WORKSPACE=$tmp/ws
+commit() { git -C "$1" add . && git -C "$1" -c user.name=test -c user.email=test@example.com commit -qm "$2"; }
+git init -q "$WORKSPACE/dotfiles"
+git -C "$WORKSPACE/dotfiles" remote add origin "$tmp/remote/dotfiles.git"
+git init -q "$tmp/remote/skills.git"
+mkdir -p "$tmp/remote/skills.git/skills/one" "$tmp/remote/skills.git/skills/mine" "$HOME/.claude/skills/mine"
+echo one > "$tmp/remote/skills.git/skills/one/SKILL.md"
+echo theirs > "$tmp/remote/skills.git/skills/mine/SKILL.md"
+commit "$tmp/remote/skills.git" first
+skills_update > /dev/null 2>&1 || fail "skills not cloned"
+[ "$(readlink "$HOME/.claude/skills/one")" = "$WORKSPACE/skills/skills/one" ] || fail "skill not linked"
+[ ! -L "$HOME/.claude/skills/mine" ] && [ ! -e "$HOME/.claude/skills/mine/SKILL.md" ] || fail "existing skill replaced"
+
+mkdir "$tmp/remote/skills.git/skills/two"
+echo two > "$tmp/remote/skills.git/skills/two/SKILL.md"
+commit "$tmp/remote/skills.git" second
+skills_update > /dev/null 2>&1 || fail "skills not pulled"
+[ "$(cat "$HOME/.claude/skills/two/SKILL.md")" = two ] || fail "new skill not linked after a pull"
+[ ! -e "$WORKSPACE/skills/skills/one/one" ] || fail "link created inside a skill"
 echo "ok"
