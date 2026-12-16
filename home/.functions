@@ -100,6 +100,8 @@ skills_update() {
         t=~/.claude/skills/${s##*/}
         [ -e "$t" ] || ln -sfn "$s" "$t"
     done
+    # Remove links to skills renamed or deleted in the repo
+    find ~/.claude/skills -maxdepth 1 -xtype l -lname "$ws/skills/*" -delete
 }
 
 if [ -f ~/.functions.private ]; then source ~/.functions.private; fi

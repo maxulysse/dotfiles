@@ -15,7 +15,7 @@ source ~/workspace/dotfiles/home/.functions && dotfiles_install ~/workspace/dotf
 A file already in `~` is kept as `<file>.bak`, an older backup as `<file>.bak.~1~`.
 Test it with `bash tests/dotfiles_install.sh`.
 `dotfiles_update [name...]` clones or pulls `dotfiles*` repos in `~/workspace` (default: all cloned ones), then links their dotfiles.
-Without names it also runs `skills_update`, which clones or pulls [skills](https://github.com/maxulysse/skills) and links each skill into `~/.claude/skills`, leaving skills already there alone.
+Without names it also runs `skills_update`, which clones or pulls [skills](https://github.com/maxulysse/skills) and links each skill into `~/.claude/skills`, leaving skills already there alone and removing links to renamed or deleted ones.
 
 Private aliases and functions (`~/.alias.private`, `~/.functions.private`) and secrets (`~/.secrets`) are not in this repo; they are sourced when present.
 

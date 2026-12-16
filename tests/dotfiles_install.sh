@@ -52,4 +52,12 @@ commit "$tmp/remote/skills.git" second
 skills_update > /dev/null 2>&1 || fail "skills not pulled"
 [ "$(cat "$HOME/.claude/skills/two/SKILL.md")" = two ] || fail "new skill not linked after a pull"
 [ ! -e "$WORKSPACE/skills/skills/one/one" ] || fail "link created inside a skill"
+
+ln -s /nowhere "$HOME/.claude/skills/other"
+git -C "$tmp/remote/skills.git" mv skills/two skills/three
+commit "$tmp/remote/skills.git" third
+skills_update > /dev/null 2>&1 || fail "renamed skill not pulled"
+[ ! -L "$HOME/.claude/skills/two" ] || fail "link to a renamed skill kept"
+[ -e "$HOME/.claude/skills/three/SKILL.md" ] && [ -e "$HOME/.claude/skills/one/SKILL.md" ] || fail "valid skill link removed"
+[ -L "$HOME/.claude/skills/other" ] && [ -d "$HOME/.claude/skills/mine" ] || fail "skill from elsewhere removed"
 echo "ok"
