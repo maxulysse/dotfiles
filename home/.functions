@@ -27,10 +27,10 @@ dotfiles_install() {
     done
 }
 
-# Clone or pull dotfiles* repos (default: all in the workspace), then link their dotfiles into ~
+# Clone or pull dotfiles* repos (default: all in the workspace, and the skills repo), then link their dotfiles into ~
 dotfiles_update() {
     local ws=${WORKSPACE:-$HOME/workspace} n r
-    [ $# -gt 0 ] || set -- "$ws"/dotfiles*
+    [ $# -gt 0 ] || { set -- "$ws"/dotfiles*; skills_update; }
     for n in "$@"; do
         n=${n##*/}
         case $n in
@@ -83,6 +83,25 @@ nf_test_snap() { nf-test test --profile=+docker --verbose --update-snapshot --cl
 nf_update() {
     if [ -n "$1" ]; then export NXF_VER=$1; else unset NXF_VER; fi
     nextflow self-update
+}
+
+# Clone or pull the skills repo, then link each skill into ~/.claude/skills; a skill already there is left alone
+skills_update() {
+    local ws=${WORKSPACE:-$HOME/workspace} s t
+    if [ -d "$ws/skills" ]; then
+        git -C "$ws/skills" pull || return
+    else
+        # Clone from the owner of the dotfiles repo
+        git clone "$(git -C "$ws/dotfiles" remote get-url origin | sed 's#/[^/]*$##')/skills.git" "$ws/skills" || return
+    fi
+    mkdir -p ~/.claude/skills
+    for s in "$ws"/skills/skills/*/; do
+        s=${s%/}
+        t=~/.claude/skills/${s##*/}
+        [ -e "$t" ] || ln -sfn "$s" "$t"
+    done
+    # Remove links to skills renamed or deleted in the repo
+    find ~/.claude/skills -maxdepth 1 -xtype l -lname "$ws/skills/*" -delete
 }
 
 if [ -f ~/.functions.private ]; then source ~/.functions.private; fi

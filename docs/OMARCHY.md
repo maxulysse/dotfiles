@@ -26,6 +26,8 @@ omarchy install service 1password
 omarchy install service tailscale
 ```
 
+Then run `skills_update` to install my [Claude Code skills](https://github.com/maxulysse/skills).
+
 ## Services
 
 ```bash
