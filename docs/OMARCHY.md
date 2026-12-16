@@ -16,6 +16,8 @@ Then follow Day 1's [Base tools and zsh](DAY1.md#base-tools-and-zsh), skipping t
 
 `home/.config/pacman/makepkg.conf` stops AUR builds from making `-debug` packages.
 
+`home/.config/omarchy/branding/screensaver.txt` is the screensaver text.
+
 ## Omarchy installers
 
 ```bash
